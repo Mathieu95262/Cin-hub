@@ -4,8 +4,8 @@
 
 {% block content %}
     <h1>{{ film.titre }}</h1>
-    <p>Réalisateur : {{ film.realisateur }}</p>
-    <p>Genre : {{ film.genre }}</p>
+    <p>Réalisateur : <a href="{% url 'realisateur' film.realisateur %}">{{ film.realisateur }}</a></p>
+    <p>Genre : <a href="{% url 'genre' film.genre %}">{{ film.genre }}</a></p>
 
     {% if film.bande_annonce %}
         <a href="{{ film.bande_annonce }}" target="_blank">Voir la bande annonce</a>
