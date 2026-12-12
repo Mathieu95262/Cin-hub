@@ -1,38 +1,42 @@
-<!DOCTYPE html>
+{% load static %}
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}CinéHub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'films/style.css' %}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 <header>
-    <h1>
-        <a href="{% url 'liste_films' %}">CinéHub</a>
-    </h1>
-    <nav>
-        <a href="{% url 'liste_films' %}">Tous les films</a>
-        {% if user.is_authenticated %}
-            <a href="{% url 'proposer' %}">Proposer un film</a>
-            Bonjour {{ user.username }}
-            <form method="post" action="{% url 'logout' %}" style="display:inline;">
-                {% csrf_token %}
-                <button type="submit">Déconnexion</button>
-            </form>
-        {% else %}
-            <a href="{% url 'login' %}">Connexion</a>
-            <a href="{% url 'inscription' %}">Inscription</a>
-        {% endif %}
-    </nav>
-    <hr>
+    <div class="container header-inner">
+        <h1 class="logo">
+            <a href="{% url 'liste_films' %}">Ciné<span>Hub</span></a>
+        </h1>
+        <nav>
+            <a href="{% url 'liste_films' %}">Tous les films</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'proposer' %}">Proposer un film</a>
+                <span class="user">Bonjour {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Déconnexion</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Connexion</a>
+                <a href="{% url 'inscription' %}">Inscription</a>
+            {% endif %}
+        </nav>
+    </div>
 </header>
 
-<main>
+<main class="container">
     {% block content %}{% endblock %}
 </main>
 
 <footer>
-    <p>CinéHub - TN4 Technique du web avancé</p>
+    <div class="container">
+        <p>CinéHub - TN4 Technique du web avancé</p>
+    </div>
 </footer>
 </body>
 </html>

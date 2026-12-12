@@ -1,17 +1,19 @@
 {% extends "films/base.html" %}
 
 {% block title %}Connexion{% endblock %}
+{% block body_class %}auth-bg{% endblock %}
 
 {% block content %}
-    <h1>Connexion</h1>
+    <div class="auth">
+        <h1>Connectez-vous à votre compte</h1>
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <input type="hidden" name="next" value="{{ next }}">
-        <button type="submit">Se connecter</button>
-    </form>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit">Se connecter</button>
+        </form>
 
-    <p>Pas encore de compte ?</p>
-        <a href="{% url 'inscription' %}">Inscription</a>
+        <p class="auth-alt">Pas encore de compte ? <a href="{% url 'inscription' %}">Inscrivez-vous</a></p>
+    </div>
 {% endblock %}

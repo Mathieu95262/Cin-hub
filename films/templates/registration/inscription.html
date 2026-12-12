@@ -1,12 +1,18 @@
 {% extends "films/base.html" %}
 
 {% block title %}Inscription{% endblock %}
+{% block body_class %}auth-bg{% endblock %}
 
 {% block content %}
-    <h1>Créer un compte</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">S'inscrire</button>
-    </form>
+    <div class="auth">
+        <h1>Créer un compte</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">S'inscrire</button>
+        </form>
+
+        <p class="auth-alt">Déjà un compte ? <a href="{% url 'login' %}">Connectez-vous</a></p>
+    </div>
 {% endblock %}

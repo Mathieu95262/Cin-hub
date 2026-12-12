@@ -3,14 +3,16 @@
 {% block title %}{{ film.titre }}{% endblock %}
 
 {% block content %}
+<article class="detail">
     <h1>{{ film.titre }}</h1>
     <p>Réalisateur : <a href="{% url 'realisateur' film.realisateur %}">{{ film.realisateur }}</a></p>
     <p>Genre : <a href="{% url 'genre' film.genre %}">{{ film.genre }}</a></p>
+    <p>Année : {{ film.annee_sortie }}</p>
 
     {% if film.bande_annonce %}
-        <a href="{{ film.bande_annonce }}" target="_blank">Voir la bande annonce</a>
+        <a class="btn" href="{{ film.bande_annonce }}" target="_blank">Voir la bande annonce</a>
     {% endif %}
 
-    <p>Année : {{ film.annee_sortie }}</p>
-    <p><a href="{% url 'liste_films' %}">Retour à la liste des films</a></p>
+    <p><a href="{% url 'liste_films' %}">← Retour à la liste des films</a></p>
+</article>
 {% endblock %}

@@ -2,9 +2,9 @@
     --noir: #0B0B0C;
     --blanc: #FFFFFF;
     --citron: #C6F432;
-    --bordure: rgba(255, 255, 255, 0.14);
-    --discret: rgba(255, 255, 255, 0.65);
-    --carte: rgba(255, 255, 255, 0.05);
+    --bordure: rgba(11, 11, 12, 0.12);
+    --discret: rgba(11, 11, 12, 0.6);
+    --champ: rgba(11, 11, 12, 0.04);
 }
 
 * { box-sizing: border-box; }
@@ -14,19 +14,28 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--noir);
-    color: var(--blanc);
+    background: var(--blanc);
+    color: var(--noir);
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.6;
 }
 
-a { color: var(--citron); text-decoration: none; }
-a:hover { text-decoration: underline; }
+/* Pages de connexion / inscription : fond légèrement contrasté */
+body.auth-bg { background: var(--champ); }
+
+a {
+    color: var(--noir);
+    text-decoration: underline;
+    text-decoration-color: var(--citron);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+}
+a:hover { background: var(--citron); text-decoration: none; }
 
 .container { width: min(1000px, 92%); margin-inline: auto; }
 
-/* En-tête */
-header { border-bottom: 1px solid var(--bordure); }
+/* En-tête noir */
+header { background: var(--noir); color: var(--blanc); }
 
 .header-inner {
     display: flex;
@@ -38,18 +47,34 @@ header { border-bottom: 1px solid var(--bordure); }
 }
 
 .logo { margin: 0; font-size: 1.6rem; }
-.logo a { color: var(--blanc); }
-.logo a:hover { text-decoration: none; }
+.logo a { color: var(--blanc); text-decoration: none; }
+.logo a:hover { background: none; }
 .logo span { color: var(--citron); }
 
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
-nav a { color: var(--blanc); }
-nav a:hover { color: var(--citron); text-decoration: none; }
-nav .user { color: var(--discret); }
+nav a { color: var(--blanc); text-decoration: none; }
+nav a:hover { background: none; color: var(--citron); }
+nav .user { color: rgba(255, 255, 255, 0.7); }
 nav form { margin: 0; }
 
-/* Contenu */
-main { flex: 1; padding: 2rem 0; }
+nav button {
+    background: transparent;
+    color: var(--blanc);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    font: inherit;
+    cursor: pointer;
+}
+nav button:hover { border-color: var(--citron); color: var(--citron); }
+
+/* Contenu : main est un conteneur flex, ce qui permet de centrer la carte */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 0;
+}
 
 main h1 {
     font-size: 2rem;
@@ -64,78 +89,69 @@ button, .btn {
     background: var(--citron);
     color: var(--noir);
     border: 0;
-    border-radius: 8px;
-    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
+    text-decoration: none;
 }
-button:hover, .btn:hover { filter: brightness(1.1); text-decoration: none; }
-
-nav button {
-    background: transparent;
-    color: var(--blanc);
-    border: 1px solid var(--bordure);
-    padding: 0.3rem 0.8rem;
-    font-weight: 500;
-}
-nav button:hover { border-color: var(--citron); color: var(--citron); filter: none; }
-
-/* Liste des films */
-.films {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1rem;
-}
-
-.films li {
-    background: var(--carte);
-    border: 1px solid var(--bordure);
-    border-radius: 12px;
-    padding: 1.1rem;
-    transition: border-color 0.2s, transform 0.2s;
-}
-.films li:hover { border-color: var(--citron); transform: translateY(-2px); }
-
-.films .titre { font-size: 1.1rem; font-weight: 700; color: var(--blanc); }
-.films .titre:hover { color: var(--citron); text-decoration: none; }
-.films .meta { display: block; margin-top: 0.3rem; color: var(--discret); font-size: 0.9rem; }
-
-/* Page détail */
-.detail p { margin: 0.4rem 0; }
-.detail .btn { margin: 1rem 0; }
+button:hover, .btn:hover { filter: brightness(0.95); background: var(--citron); }
 
 /* Formulaires */
-main form { max-width: 480px; }
-main form p { display: flex; flex-direction: column; gap: 0.3rem; margin: 0 0 1rem; }
-main form label { font-weight: 600; }
+main form p { display: flex; flex-direction: column; gap: 0.3rem; margin: 0 0 1.1rem; }
+main form label { font-weight: 600; font-size: 0.9rem; }
 
 input, select, textarea {
-    background: var(--noir);
-    color: var(--blanc);
+    width: 100%;
+    background: var(--champ);
+    color: var(--noir);
     border: 1px solid var(--bordure);
     border-radius: 8px;
-    padding: 0.6rem 0.8rem;
+    padding: 0.7rem 0.9rem;
     font: inherit;
 }
 input:focus, select:focus, textarea:focus {
-    outline: 2px solid var(--citron);
-    outline-offset: 1px;
+    outline: none;
+    border-color: var(--noir);
+    box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.7);
 }
 
-.helptext { color: var(--discret); font-size: 0.85rem; }
+.helptext { color: var(--discret); font-size: 0.82rem; }
 .helptext ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
 
 .errorlist {
     list-style: none;
-    margin: 0;
-    padding: 0.4rem 0.7rem;
-    border-left: 3px solid var(--citron);
-    background: var(--carte);
+    margin: 0 0 1rem;
+    padding: 0.5rem 0.8rem;
+    border-left: 3px solid var(--noir);
+    background: rgba(198, 244, 50, 0.35);
+    font-size: 0.9rem;
 }
+
+/* Carte de connexion / inscription */
+.auth {
+    margin: auto;               /* centre horizontalement ET verticalement dans main */
+    width: 100%;
+    max-width: 420px;
+    background: var(--blanc);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 12px 40px rgba(11, 11, 12, 0.10), 0 2px 8px rgba(11, 11, 12, 0.05);
+}
+
+.auth h1 { font-size: 1.6rem; margin: 0 0 1.5rem; padding: 0; border: 0; }
+.auth form button { width: 100%; margin-top: 0.5rem; padding: 0.85rem; }
+.auth-alt { margin: 1.5rem 0 0; text-align: center; color: var(--discret); font-size: 0.9rem; }
+.auth-alt a { font-weight: 700; color: var(--noir); }
+
+@media (max-width: 480px) {
+    .auth { padding: 2rem 1.25rem; border-radius: 16px; }
+}
+
+/* Page détail */
+.detail p { margin: 0.4rem 0; }
+.detail .btn { margin: 1rem 0; }
 
 /* Pied de page */
 footer {
