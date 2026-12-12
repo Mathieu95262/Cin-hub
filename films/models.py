@@ -22,7 +22,7 @@ class Film(models.Model):
 class Note(models.Model):
     film = models.ForeignKey(Film, on_delete=models.CASCADE, related_name="notes")
     utilisateur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    valeurr = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    valeur = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
     cree_le = models.DateTimeField(auto_now_add=True)
 
     class Meta:
