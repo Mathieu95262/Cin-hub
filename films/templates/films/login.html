@@ -1,0 +1,16 @@
+{% extends "films/base.html" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+    <h1>Connexion</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit">Se connecter</button>
+    </form>
+
+    <p>Pas encore de compte ?</p>
+        <a href="{% url 'inscription' %}">Inscription</a>
+{% endblock %}
