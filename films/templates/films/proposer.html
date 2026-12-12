@@ -1,0 +1,14 @@
+{% extends "films/base.html" %}
+
+{% block title %}Proposer un film{% endblock %}
+
+{% block content %}
+    <h1>Proposer un film</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Envoyer</button>
+    </form>
+
+    <p><a href="{% url 'liste_films' %}">Annuler</a></p>
+{% endblock %}
