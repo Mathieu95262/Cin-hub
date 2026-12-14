@@ -8,8 +8,11 @@
     <ul>
     {% for film in films %}
         <li>
-            <a href="{% url 'detail' film.id %}">{{ film.titre }}</a>
-            ({{ film.annee_sortie }}) - {{ film.realisateur }}
+    <a href="{% url 'detail' film.id %}">{{ film.titre }}</a>
+    ({{ film.annee_sortie }}) - {{ film.realisateur }}
+    {% if film.moyenne %}
+        <span class="etoile">★ {{ film.moyenne|floatformat:1 }}</span>
+    {% endif %}
         </li>
     {% empty %}
         <li>Aucun film trouvé.</li>

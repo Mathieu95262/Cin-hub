@@ -13,6 +13,29 @@
         <a class="btn" href="{{ film.bande_annonce }}" target="_blank">Voir la bande annonce</a>
     {% endif %}
 
+    <section class="note-card">
+        <h2>Notes</h2>
+
+        {% if stats.nb > 0 %}
+            <div class="note-moyenne">
+                <strong>{{ stats.moyenne|floatformat:1 }}</strong>
+                <span>/ 5 · {{ stats.nb }} note{{ stats.nb|pluralize }}</span>
+            </div>
+        {% else %}
+            <p class="note-vide">Aucune note pour le moment.</p>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'noter_film' film.id %}">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">{% if ma_note %}Modifier ma note{% else %}Noter{% endif %}</button>
+            </form>
+        {% else %}
+            <p><a href="{% url 'login' %}?next={{ request.path }}">Connectez-vous</a> pour noter ce film.</p>
+        {% endif %}
+    </section>
+
     <p><a href="{% url 'liste_films' %}">← Retour à la liste des films</a></p>
 </article>
 {% endblock %}

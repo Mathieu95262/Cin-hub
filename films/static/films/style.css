@@ -20,7 +20,6 @@ body {
     line-height: 1.6;
 }
 
-/* Pages de connexion / inscription : fond légèrement contrasté */
 body.auth-bg { background: var(--champ); }
 
 a {
@@ -34,7 +33,7 @@ a:hover { background: var(--citron); text-decoration: none; }
 
 .container { width: min(1000px, 92%); margin-inline: auto; }
 
-/* En-tête noir */
+/* En-tête */
 header { background: var(--noir); color: var(--blanc); }
 
 .header-inner {
@@ -68,7 +67,7 @@ nav button {
 }
 nav button:hover { border-color: var(--citron); color: var(--citron); }
 
-/* Contenu : main est un conteneur flex, ce qui permet de centrer la carte */
+/* Contenu */
 main {
     flex: 1;
     display: flex;
@@ -131,7 +130,7 @@ input:focus, select:focus, textarea:focus {
 
 /* Carte de connexion / inscription */
 .auth {
-    margin: auto;               /* centre horizontalement ET verticalement dans main */
+    margin: auto;
     width: 100%;
     max-width: 420px;
     background: var(--blanc);
@@ -145,13 +144,43 @@ input:focus, select:focus, textarea:focus {
 .auth-alt { margin: 1.5rem 0 0; text-align: center; color: var(--discret); font-size: 0.9rem; }
 .auth-alt a { font-weight: 700; color: var(--noir); }
 
-@media (max-width: 480px) {
-    .auth { padding: 2rem 1.25rem; border-radius: 16px; }
-}
-
 /* Page détail */
 .detail p { margin: 0.4rem 0; }
 .detail .btn { margin: 1rem 0; }
+
+/* Carte de notation */
+.note-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 2rem 0;
+    padding: 1.75rem 2rem;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(11, 11, 12, 0.10), 0 2px 8px rgba(11, 11, 12, 0.05);
+}
+
+.note-card h2 { margin: 0 0 1rem; font-size: 1.3rem; }
+
+.note-moyenne {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+.note-moyenne strong { font-size: 2.4rem; line-height: 1; }
+.note-moyenne span { color: var(--discret); font-size: 0.95rem; }
+
+.note-card form button { width: 100%; margin-top: 0.25rem; padding: 0.85rem; }
+.note-vide { color: var(--discret); margin: 0 0 1.25rem; }
+
+/* Étoile dans la liste des films */
+.etoile {
+    color: #F5A623;
+    font-weight: 700;
+    margin-left: 0.4rem;
+    white-space: nowrap;
+}
 
 /* Pied de page */
 footer {
@@ -162,3 +191,9 @@ footer {
     font-size: 0.9rem;
 }
 footer p { margin: 0; }
+
+/* Mobile */
+@media (max-width: 480px) {
+    .auth { padding: 2rem 1.25rem; border-radius: 16px; }
+    .note-card { padding: 1.5rem 1.25rem; border-radius: 16px; }
+}
